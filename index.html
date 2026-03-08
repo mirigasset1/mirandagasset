@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miranda Gasset - Portfolio</title>
+    <meta name="description" content="Portfolio de Miranda Gasset - Marketing Digital & Desarrollo Web">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Paleta Spring Floral */
+            --primary: #E38792;        /* Cotton Candy - Rosa principal */
+            --primary-dark: #4E0A0B;   /* Garnet - Granate oscuro */
+            --accent: #9DAD71;         /* Khaki - Verde oliva */
+            --cream: #F2EEE8;          /* Dusty White - Crema suave */
+            --rose: #E38792;           /* Cotton Candy (mismo que primary) */
+            --secondary: #4E0A0B;      /* Garnet oscuro */
+            --dark: #2C1810;
+            --gray: #5a5a5a;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--white);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(139,21,56,0.08);
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: block;
+            line-height: 0;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--rose));
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Language Selector */
+        .lang-selector {
+            position: relative;
+        }
+        
+        .lang-current {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(227,135,146,0.3);
+        }
+        
+        .lang-current:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(227,135,146,0.4);
+        }
+        
+        .lang-dropdown {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            padding: 0.5rem;
+            min-width: 150px;
+            display: none;
+            border: 1px solid var(--cream);
+        }
+        
+        .lang-dropdown.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .lang-option {
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .lang-option:hover {
+            background: var(--cream);
+        }
+        
+        .lang-option.selected {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 8rem 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139,21,56,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.8rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.2rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(139,21,56,0.25);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139,21,56,0.35);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Media Section */
+        .hero-media {
+            position: relative;
+        }
+        
+        .cartoon-image {
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 20px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 2rem auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(139,21,56,0.2);
+            border: 3px solid var(--cream);
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 400px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-number {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Table of Contents */
+        .toc {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+        }
+        
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .toc-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(139,21,56,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .toc-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139,21,56,0.05) 0%, rgba(199,91,122,0.05) 100%);
+            transition: width 0.3s;
+            z-index: 0;
+        }
+        
+        .toc-item:hover::before {
+            width: 100%;
+        }
+        
+        .toc-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(139,21,56,0.15);
+            border-left-color: var(--primary);
+        }
+        
+        .toc-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .toc-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Project Cards */
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(139,21,56,0.1);
+            margin-bottom: 6rem;
+            transition: all 0.3s;
+            border: 1px solid var(--cream);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(139,21,56,0.15);
+        }
+        
+        .project-header {
+            padding: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .project-tag {
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .project-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .project-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .project-body {
+            padding: 3rem;
+        }
+        
+        .project-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .project-section h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--cream);
+        }
+        
+        .project-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .project-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray);
+        }
+        
+        .project-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* Media Gallery */
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .media-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(139,21,56,0.1);
+            border: 2px solid var(--cream);
+            transition: all 0.3s;
+            max-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+        }
+        
+        .media-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 35px rgba(139,21,56,0.15);
+        }
+        
+        .media-item img {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+            background: var(--light-gray);
+        }
+        
+        .media-item video {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            display: block;
+        }
+        
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border-radius: 16px;
+            border: 2px solid var(--cream);
+            transition: all 0.3s;
+        }
+        
+        .stat:hover {
+            transform: translateY(-5px);
+            border-color: var(--rose);
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        
+        /* Tools */
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tool-tag {
+            background: var(--cream);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary);
+            border: 2px solid var(--cream);
+            transition: all 0.3s;
+        }
+        
+        .tool-tag:hover {
+            border-color: var(--rose);
+            transform: translateY(-2px);
+        }
+        
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--cream);
+        }
+        
+        .tech-tag {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(139,21,56,0.2);
+            transition: all 0.3s;
+        }
+        
+        .tech-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,21,56,0.3);
+        }
+        
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+            background: var(--cream);
+            padding: 1.8rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .feature:hover {
+            border-color: var(--rose);
+            transform: translateY(-3px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .feature h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+        
+        .feature p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* Project Links */
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .project-link {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .project-link.demo {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--rose) 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(139,21,56,0.2);
+        }
+        
+        .project-link.demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139,21,56,0.3);
+        }
+        
+        .project-link.code {
+            background: var(--cream);
+            color: var(--primary);
+            border: 2px solid var(--cream);
+        }
+        
+        .project-link.code:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .contact .section-title {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+        
+        .contact .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 1.2rem 2.5rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 500;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .contact-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+            border-color: var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 2.5rem;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 6rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-cta {
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-right {
+                gap: 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .project-grid,
+            .media-gallery,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .project-header h3 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease;
+        }
+        /* YouTube Videos Responsive - FIXED */
+.video-responsive {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    width: 100%;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+}
+
+/* Grid de 2 columnas para vídeos de YouTube */
+@media (min-width: 968px) {
+    .media-gallery {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 968px) {
+    .media-gallery {
+        grid-template-columns: 1fr !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <img src="logo-miranda.png" alt="Miranda Gasset Logo">
+            </a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#about" data-i18n="nav-about">About</a></li>
+                    <li><a href="#marketing" data-i18n="nav-marketing">Marketing</a></li>
+                    <li><a href="#webdev" data-i18n="nav-webdev">Web Dev</a></li>
+                    <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+                </ul>
+                
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <div class="lang-current" onclick="toggleLangDropdown()">
+                        <span id="currentLang">🇪🇸 ES</span>
+                        <span>▼</span>
+                    </div>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option selected" onclick="changeLang('es', event)">🇪🇸 Español</div>
+                        <div class="lang-option" onclick="changeLang('en', event)">🇬🇧 English</div>
+                        <div class="lang-option" onclick="changeLang('nl', event)">🇳🇱 Nederlands</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1 data-i18n="hero-title">Hi, I'm <br>Miranda</h1>
+            <p class="subtitle" data-i18n="hero-subtitle">Marketing Digital & Web Development</p>
+            <p data-i18n="hero-description">
+                Especializada en crear experiencias digitales que conectan marcas con audiencias. 
+                Combino creatividad en marketing con desarrollo web para ofrecer soluciones completas.
+            </p>
+            <div class="hero-cta">
+                <a href="#marketing" class="btn btn-primary" data-i18n="hero-cta-portfolio">Ver Portfolio</a>
+                <a href="cv-miranda-gasset.pdf" class="btn btn-secondary" data-i18n="hero-cta-cv" target="_blank">Descargar CV</a>
+            </div>
+        </div>
+        
+        <div class="hero-media">
+            <img src="miranda-cartoon.png" alt="Miranda Gasset" class="cartoon-image">
+            
+            <div class="video-container">
+                <video controls preload="auto">
+                    <source src="video-presentacion.mp4" type="video/mp4">
+                    Tu navegador no soporta el tag de vídeo.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents -->
+    <section class="toc" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number" data-i18n="toc-label">ÍNDICE</div>
+                <h2 class="section-title" data-i18n="toc-title">Table of Content</h2>
+            </div>
+            
+            <div class="toc-grid">
+                <div class="toc-item">
+                    <div class="toc-number">01</div>
+                    <h3>Primark · Contenido formativo & Engagement</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">02</div>
+                    <h3>Primark Lorca · Social Media</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">03</div>
+                    <h3>Springfield · Apertura</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">04</div>
+                    <h3>Hotel STF · Suecia</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">05</div>
+                    <h3>Tamara Ronchese · SKAM</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">06</div>
+                    <h3>Gestoría González</h3>
+                </div>
+                <div class="toc-item">
+                    <div class="toc-number">07</div>
+                    <h3>Web Development Projects</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETING SECTION -->
+    <section id="marketing" style="background: white; padding: 6rem 2rem;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">MARKETING DIGITAL</div>
+                <h2 class="section-title">Proyectos de Marketing</h2>
+                <p class="section-subtitle">Experiencia en creación de contenido, social media y estrategia digital</p>
+            </div>
+
+            <!-- PROYECTO 1: Primark España y Portugal -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Nacional · Internacional</span>
+                    <h3>Primark · Contenido formativo & Engagement</h3>
+                    <p>España y Portugal</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Proyecto a escala nacional e internacional con impacto en todas las tiendas de Primark 
+                        España y Portugal. 
+            
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Funciones</h4>
+                            <ul>
+                                <li>Trabajo directo con P&C Managers y Store Managers</li>
+                                <li>Planificación y creación de contenido estratégico</li>
+                                <li>Producción de vídeos de formación interna</li>
+                                <li>Liderazgo de proyectos creativos entre tiendas</li>
+                                <li>Gestión de colaboraciones transversales</li>
+                                <li>Planificación mensual para 12 tiendas</li>
+                                <li>Seguimiento de KPIs y métricas de engagement</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Resultados</h4>
+                            <ul>
+                                <li>Vídeos distribuidos en toda la red</li>
+                                <li>+150 personas coordinadas en proyectos</li>
+                                <li>12 tiendas con contenido mensual</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Tiendas impactadas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">150+</span>
+                            <span class="stat-label">Personas coordinadas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Tiendas gestionadas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">40</span>
+                            <span class="stat-label">Asistentes formaciones</span>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 2rem;">Herramientas utilizadas</h4>
+                    <div class="tools">
+                        <span class="tool-tag">Canva Pro</span>
+                        <span class="tool-tag">CapCut Pro</span>
+                        <span class="tool-tag">Make / n8n</span>
+                        <span class="tool-tag">Adobe Suite</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Proyectos destacados</h4>
+                    <div class="media-gallery">
+                       <div class="media-item">
+    <div class="video-responsive">
+        <iframe 
+            src="https://www.youtube.com/embed/M5yBB4Jmeho" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+    <div class="video-responsive">
+        <iframe 
+            src="https://www.youtube.com/embed/y_r8YMi2Qsk" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+    <div class="video-responsive">
+        <iframe 
+            src="https://www.youtube.com/embed/ciqzKE56KaA" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+    <div class="video-responsive">
+        <iframe 
+            src="https://www.youtube.com/embed/6qkWdHaRcas" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+                        <div class="media-item">
+                            <img src="primark-espana-portugal/grinchmas-1.png" alt="Calendario Grinchmas 1">
+                        </div>
+                        <div class="media-item">
+                            <img src="primark-espana-portugal/grinchmas-2.png" alt="Calendario Grinchmas 2">
+                        </div>
+                        <div class="media-item">
+                            <img src="primark-espana-portugal/balancy-app-1.jpg" alt="Balancy App">
+                        </div>
+                        <div class="media-item">
+                            <img src="primark-espana-portugal/organizacion-zing-1.png" alt="Organización Zing">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYECTO 2: Primark Lorca -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Social Media</span>
+                    <h3>Primark Lorca · Social Media & Content Creator</h3>
+                    <p>Gestión integral de redes sociales locales</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Gestión completa de las redes sociales de Primark Lorca enfocada en engagement local 
+                        y construcción de comunidad. Creación de contenido audiovisual adaptado a la marca 
+                        y al público local con resultados destacados en crecimiento orgánico.
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Funciones</h4>
+                            <ul>
+                                <li>Creación de contenido audiovisual diario</li>
+                                <li>Definición de líneas de contenido estratégicas</li>
+                                <li>Producción de vídeo y fotografía profesional</li>
+                                <li>Copywriting persuasivo para publicaciones</li>
+                                <li>Community management y engagement</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Resultados</h4>
+                            <ul>
+                                <li>+1.000 seguidores orgánicos conseguidos</li>
+                                <li>~200 interacciones por publicación</li>
+                                <li>~20% de engagement rate</li>
+                                <li>Comunidad activa y fidelizada</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span class="stat-number">+1K</span>
+                            <span class="stat-label">Seguidores orgánicos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">~200</span>
+                            <span class="stat-label">Interacciones/post</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">20%</span>
+                            <span class="stat-label">Engagement rate</span>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Contenido destacado</h4>
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="TIKTOK/tiktok-pagina.jpg" alt="Post Instagram 1">
+                        
+                       <div class="media-item">
+    <div class="video-responsive">
+        <iframe 
+            src="https://www.youtube.com/embed/https://youtube.com/shorts/V6F0rbIYsTk?feature=share" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+                        <div class="media-item">
+                            <video controls preload="auto">
+                                <source src="TIKTOK/tiktok-2.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="media-item">
+                            <video controls preload="auto">
+                                <source src="TIKTOK/tiktok-3.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYECTO 3: Springfield -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Retail · Evento</span>
+                    <h3>Apertura Springfield</h3>
+                    <p>Centro Comercial Parque Almenara · Lorca, Murcia</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Producción audiovisual completa para la apertura de Springfield en Lorca. 
+                        Documentación del evento con enfoque en storytelling visual que generó 
+                        impacto directo en la audiencia local y reforzó la presencia de marca.
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Qué hice</h4>
+                            <ul>
+                                <li>Producción y edición de vídeo profesional</li>
+                                <li>Diseño de storytelling visual para redes</li>
+                                <li>Coordinación con equipo del centro comercial</li>
+                                <li>Captura de ambiente, clientes y productos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Resultados</h4>
+                            <ul>
+                                <li>Vídeo oficial de apertura</li>
+                                <li>Impacto visual directo en visitantes</li>
+                                <li>Refuerzo de presencia de marca local</li>
+                                <li>Material promocional reutilizable</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                   <h4 style="margin-top: 3rem;">Vídeo de apertura</h4>
+<div class="media-gallery">
+    <div class="media-item" style="grid-column: 1 / -1;">
+        <div class="video-responsive">
+            <iframe 
+                src="https://www.youtube.com/embed/SLfBCE7WxV0" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+            </div>
+
+            <!-- PROYECTO 4: Hotel STF -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Hoteles · Internacional</span>
+                    <h3>STF Lantgården Hagaby</h3>
+                    <p>Löttorp, Sweden</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Producción de contenido visual de alta calidad para promocionar el hotel en plataformas 
+                        digitales y canales de reservas online como Booking y redes sociales. Sesión fotográfica 
+                        y videográfica completa optimizada para maximizar conversiones.
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Funciones</h4>
+                            <ul>
+                                <li>Sesión fotográfica profesional completa</li>
+                                <li>Producción de vídeo experiencial</li>
+                                <li>Edición optimizada para plataformas digitales</li>
+                                <li>Adaptación de contenido para Booking</li>
+                                <li>Material para redes sociales del hotel</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Entregables</h4>
+                            <ul>
+                                <li>Habitaciones e instalaciones</li>
+                                <li>Experiencia del huésped documentada</li>
+                                <li>Imágenes optimizadas para web</li>
+                                <li>Vídeos para redes sociales</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem">Galería del proyecto</h4>
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="htf-hotel/img-1.jpg" alt="Exterior del hotel">
+                        </div>
+                        <div class="media-item">
+                            <img src="htf-hotel/img-2.jpg" alt="Habitación principal">
+                        </div>
+                        <div class="media-item">
+                            <img src="htf-hotel/img-3.jpg" alt="Instalaciones">
+                        </div>
+                        <div class="media-item">
+                            <img src="htf-hotel/img-4.jpg" alt="Comedor">
+                        </div>
+                        <div class="media-item">
+                            <img src="htf-hotel/img-5.jpg" alt="Lobby">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYECTO 5: Tamara Ronchese -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Artistas · Música</span>
+                    <h3>Tamara Ronchese</h3>
+                    <p>Serie SKAM España</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Cobertura fotográfica profesional del concierto de Tamara Ronchese, actriz de SKAM España. 
+                        Captura de la atmósfera del evento y creación de contenido que refleja la identidad 
+                        y estilo de la artista para uso en redes sociales y portfolio.
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Trabajo realizado</h4>
+                            <ul>
+                                <li>Fotografía profesional durante concierto</li>
+                                <li>Captura de la atmósfera del evento</li>
+                                <li>Enfoque en artista y público</li>
+                                <li>Selección y edición de mejores tomas</li>
+                                <li>Adaptación para redes sociales</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Entregables</h4>
+                            <ul>
+                                <li>Galería fotográfica completa</li>
+                                <li>Imágenes editadas para Instagram</li>
+                                <li>Contenido para portfolio de artista</li>
+                                <li>Material promocional reutilizable</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Momentos del concierto</h4>
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="tamara-ronchese/tamara-1.jpg" alt="Performance en vivo">
+                        </div>
+                        <div class="media-item">
+                            <img src="tamara-ronchese/tamara-2.jpg" alt="Backstage">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYECTO 6: Gestoría González -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Web & SEO</span>
+                    <h3>Gestoría González</h3>
+                    <p>Identidad digital completa</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Creación y gestión completa de la identidad digital de la gestoría. Desarrollo web, 
+                        optimización SEO, material corporativo y contenido visual para aumentar visibilidad 
+                        online y profesionalizar la comunicación de la marca.
+                    </p>
+                    
+                    <div class="project-grid">
+                        <div class="project-section">
+                            <h4>Funciones</h4>
+                            <ul>
+                                <li>Gestión completa de web en WordPress</li>
+                                <li>Optimización SEO y posicionamiento</li>
+                                <li>Análisis con Google Analytics</li>
+                                <li>Diseño de tarjetas corporativas</li>
+                                <li>Producción de fotografía y vídeo</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Resultados</h4>
+                            <ul>
+                                <li>Web funcional y optimizada</li>
+                                <li>Identidad visual coherente</li>
+                                <li>Mejora en posicionamiento web</li>
+                                <li>Material corporativo profesional</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-top: 2rem;">Herramientas</h4>
+                    <div class="tools">
+                        <span class="tool-tag">WordPress</span>
+                        <span class="tool-tag">Google Analytics</span>
+                        <span class="tool-tag">SEO Tools</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Proyecto web</h4>
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="Gestoria/gesto-1.png" alt="Web homepage">
+                        </div>
+                        <div class="media-item">
+                            <img src="Gestoria/gesto-2.png" alt="Página de servicios">
+                        </div>
+                        <div class="media-item">
+                            <img src="Gestoria/gesto-3.png" alt="Sección de contacto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WEB DEVELOPMENT SECTION -->
+    <section id="webdev" style="background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%); padding: 6rem 2rem;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">WEB DEVELOPMENT</div>
+                <h2 class="section-title">Proyectos de Desarrollo</h2>
+                <p class="section-subtitle">Aplicaciones web interactivas y herramientas digitales</p>
+            </div>
+
+            <!-- PROYECTO WEB 1: Retail Dashboard -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Dashboard · Data Viz</span>
+                    <h3>Retail Performance Dashboard</h3>
+                    <p>Dashboard Interactivo para Análisis de KPIs de Primark</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Plataforma web profesional diseñada para que los Area Managers de Primark analicen el rendimiento 
+                        de 11 tiendas simultáneamente. Permite importar datos directamente desde Excel, genera 
+                        visualizaciones interactivas automáticas y proporciona recomendaciones basadas en IA.
+                    </p>
+                    
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">📤</div>
+                            <div>
+                                <h5>Importación Excel Inteligente</h5>
+                                <p>Carga archivos con drag & drop. Procesamiento automático de 11 hojas con mapeo de celdas específicas.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🤖</div>
+                            <div>
+                                <h5>Recomendaciones AI</h5>
+                                <p>Análisis automático de KPIs que genera sugerencias específicas para cada tienda.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🏆</div>
+                            <div>
+                                <h5>Rankings Dinámicos</h5>
+                                <p>Ordena 11 tiendas por cualquier métrica con un click. Top 3 destacados con badges.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚖️</div>
+                            <div>
+                                <h5>Modo Comparación</h5>
+                                <p>Compara dos tiendas lado a lado con ganadores resaltados visualmente.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📊</div>
+                            <div>
+                                <h5>Gráficos Interactivos</h5>
+                                <p>Visualizaciones profesionales con Chart.js y tooltips informativos.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">💾</div>
+                            <div>
+                                <h5>100% en Navegador</h5>
+                                <p>Funciona completamente en el cliente sin necesidad de backend.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <span class="stat-number"><1s</span>
+                            <span class="stat-label">Tiempo de carga</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">11</span>
+                            <span class="stat-label">Tiendas simultáneas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">KPIs rastreados</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Responsive</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-tag">JavaScript ES6+</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">Chart.js</span>
+                        <span class="tech-tag">SheetJS</span>
+                        <span class="tech-tag">Netlify</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Capturas del dashboard</h4>
+                    <div class="media-gallery">
+                        <div class="media-item" style="grid-column: 1 / -1;">
+                            <img src="area-retail-analysis/captura-2.png" alt="Vista principal del dashboard">
+                        </div>
+                    </div>
+                    
+                    <div class="project-links">
+                        <a href="https://arearetailperformance.netlify.app" class="project-link demo" target="_blank">
+                            🌐 Ver Demo en Vivo
+                        </a>
+                        <a href="https://github.com/mirigasset1/retail-dashboard" class="project-link code" target="_blank">
+                            💻 Ver Código en GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROYECTO WEB 2: Marketing Copy Generator -->
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-tag">Tool · AI</span>
+                    <h3>Marketing Copy Generator AI</h3>
+                    <p>Generador de textos promocionales para productos y campañas</p>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Herramienta web diseñada para crear textos promocionales cortos de forma rápida y efectiva. 
+                        Enfoque en desarrollo frontend y experiencia de usuario con una interfaz limpia, intuitiva 
+                        y completamente responsive.
+                    </p>
+                    
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">📝</div>
+                            <div>
+                                <h5>Formulario Intuitivo</h5>
+                                <p>Interfaz user-friendly con inputs optimizados para conversión.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚡</div>
+                            <div>
+                                <h5>Generación Dinámica</h5>
+                                <p>JavaScript puro para procesamiento rápido sin dependencias.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📱</div>
+                            <div>
+                                <h5>Responsive Design</h5>
+                                <p>Funciona perfectamente en desktop, tablet y móvil.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎨</div>
+                            <div>
+                                <h5>Clean Layout</h5>
+                                <p>Diseño minimalista y profesional centrado en usabilidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Git & GitHub</span>
+                        <span class="tech-tag">GitHub Pages</span>
+                    </div>
+                    
+                    <h4 style="margin-top: 3rem;">Interfaz de la herramienta</h4>
+                    <div class="media-gallery">
+                        <div class="media-item">
+                            <img src="marketing-copy-generator/captura-1.png" alt="Marketing Copy Generator">
+                        </div>
+                    </div>
+                    
+                    <div class="project-links">
+                        <a href="https://mirigasset1.github.io/Marketing-Copy-Generator-AI/" class="project-link demo" target="_blank">
+                            🌐 Ver Demo en Vivo
+                        </a>
+                        <a href="https://github.com/mirigasset1/Marketing-Copy-Generator-AI" class="project-link code" target="_blank">
+                            💻 Ver Código en GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact-title">Let's Work Together</h2>
+            <p class="section-subtitle" data-i18n="contact-subtitle">
+                ¿Tienes un proyecto en mente? Me encantaría escucharte
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:tu@email.com" class="contact-link">
+                    📧 Email
+                </a>
+                <a href="https://linkedin.com/in/tu-perfil" class="contact-link" target="_blank">
+                    💼 LinkedIn
+                </a>
+                <a href="https://github.com/mirigasset1" class="contact-link" target="_blank">
+                    💻 GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Miranda Gasset. <span data-i18n="footer-text">Diseñado y desarrollado con</span> ❤️</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        const translations = {
+            es: {
+                'nav-about': 'Sobre Mí',
+                'nav-marketing': 'Marketing',
+                'nav-webdev': 'Desarrollo',
+                'nav-contact': 'Contacto',
+                'hero-title': 'Hola, soy <br>Miranda',
+                'hero-subtitle': 'Marketing Digital & Desarrollo Web',
+                'hero-description': 'Especializada en crear experiencias digitales que conectan marcas con audiencias. Combino creatividad en marketing con desarrollo web para ofrecer soluciones completas.',
+                'hero-cta-portfolio': 'Ver Portfolio',
+                'hero-cta-cv': 'Descargar CV',
+                'toc-label': 'ÍNDICE',
+                'toc-title': 'Tabla de Contenidos',
+                'contact-title': 'Trabajemos Juntos',
+                'contact-subtitle': '¿Tienes un proyecto en mente? Me encantaría escucharte',
+                'footer-text': 'Diseñado y desarrollado con'
+            },
+            en: {
+                'nav-about': 'About',
+                'nav-marketing': 'Marketing',
+                'nav-webdev': 'Web Dev',
+                'nav-contact': 'Contact',
+                'hero-title': 'Hi, I\'m <br>Miranda',
+                'hero-subtitle': 'Digital Marketing & Web Development',
+                'hero-description': 'Specialized in creating digital experiences that connect brands with audiences. I combine marketing creativity with web development to deliver complete solutions.',
+                'hero-cta-portfolio': 'View Portfolio',
+                'hero-cta-cv': 'Download CV',
+                'toc-label': 'INDEX',
+                'toc-title': 'Table of Contents',
+                'contact-title': 'Let\'s Work Together',
+                'contact-subtitle': 'Have a project in mind? I\'d love to hear from you',
+                'footer-text': 'Designed and developed with'
+            },
+            nl: {
+                'nav-about': 'Over Mij',
+                'nav-marketing': 'Marketing',
+                'nav-webdev': 'Webontwikkeling',
+                'nav-contact': 'Contact',
+                'hero-title': 'Hallo, ik ben <br>Miranda',
+                'hero-subtitle': 'Digitale Marketing & Webontwikkeling',
+                'hero-description': 'Gespecialiseerd in het creëren van digitale ervaringen die merken met doelgroepen verbinden. Ik combineer creativiteit in marketing met webontwikkeling voor complete oplossingen.',
+                'hero-cta-portfolio': 'Bekijk Portfolio',
+                'hero-cta-cv': 'Download CV',
+                'toc-label': 'INHOUDSOPGAVE',
+                'toc-title': 'Inhoudsopgave',
+                'contact-title': 'Laten We Samenwerken',
+                'contact-subtitle': 'Heb je een project in gedachten? Ik hoor graag van je',
+                'footer-text': 'Ontworpen en ontwikkeld met'
+            }
+        };
+        
+        let currentLanguage = 'es';
+        
+        function toggleLangDropdown() {
+            const dropdown = document.getElementById('langDropdown');
+            dropdown.classList.toggle('active');
+        }
+        
+        function changeLang(lang, event) {
+            if (event) event.stopPropagation();
+            currentLanguage = lang;
+            const langFlags = {'es': '🇪🇸 ES','en': '🇬🇧 EN','nl': '🇳🇱 NL'};
+            document.getElementById('currentLang').textContent = langFlags[lang];
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+            document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('selected'));
+            if (event && event.target) event.target.classList.add('selected');
+            document.getElementById('langDropdown').classList.remove('active');
+            document.documentElement.lang = lang;
+        }
+        
+        document.addEventListener('click', function(event) {
+            const langSelector = document.querySelector('.lang-selector');
+            if (!langSelector.contains(event.target)) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

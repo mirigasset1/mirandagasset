@@ -1,0 +1,19 @@
+# Vídeos grandes (en YouTube)
+primark-espana-portugal/*.mov
+primark-espana-portugal/video-tiendas.mp4
+video-presentacion.mp4
+Springfield/Springfield.mov
+
+# Carpetas con archivos originales
+videos-originales/
+videos-comprimidos/
+
+# Sistema
+.DS_Store
+*.icloud
+Thumbs.db
+TIKTOK/tiktok-1.mov
+TIKTOK/tiktok-1.mov
+sesiones-de-fotos/
+sesiones-de-fotos-originales/
+sesiones-de-fotos/
